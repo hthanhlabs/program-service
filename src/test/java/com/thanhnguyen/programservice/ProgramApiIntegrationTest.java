@@ -9,7 +9,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
-
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import java.util.Map;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
@@ -17,6 +17,7 @@ import java.util.Map;
         "spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect",
         "spring.flyway.locations=classpath:db/migration"
 })
+@AutoConfigureRestTestClient
 @ActiveProfiles("test")
 @Testcontainers(disabledWithoutDocker = true)
 class ProgramApiIntegrationTest {
